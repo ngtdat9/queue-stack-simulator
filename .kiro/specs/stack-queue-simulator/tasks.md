@@ -1,0 +1,141 @@
+# Implementation Plan
+
+- [ ] 1. Initialize Vite + React + TypeScript project with dependencies
+  - Create new Vite project with React-TypeScript template
+  - Install dependencies: tailwindcss, postcss, autoprefixer, framer-motion, lucide-react
+  - Configure Tailwind CSS with postcss.config.js and tailwind.config.js
+  - Set up src/index.css with Tailwind directives
+  - _Requirements: 10.1, 10.2, 10.5_
+
+- [ ] 2. Create utility functions and type definitions
+  - [ ] 2.1 Implement helper functions in src/utils/helpers.ts
+    - Write `clamp(n: number, min: number, max: number)` function
+    - Write `randInt(min?: number, max?: number)` function with default range 0-99
+    - _Requirements: 5.2, 4.2_
+  - [ ] 2.2 Define TypeScript interfaces in src/types/index.ts
+    - Create `Cell` interface with id and value properties
+    - Create prop interfaces for all components
+    - _Requirements: 10.1_
+
+- [ ] 3. Build reusable UI primitive components
+  - [ ] 3.1 Create Button component (src/components/Button.tsx)
+    - Implement solid and outline variants
+    - Add disabled state handling
+    - Apply Tailwind styling with rounded corners and shadows
+    - _Requirements: 9.2, 9.3_
+  - [ ] 3.2 Create Input component (src/components/Input.tsx)
+    - Support text and number input types
+    - Add focus ring styling
+    - Apply Tailwind styling with rounded borders
+    - _Requirements: 9.2_
+  - [ ] 3.3 Create Label component (src/components/Label.tsx)
+    - Apply small text styling with reduced opacity
+    - _Requirements: 9.2_
+
+- [ ] 4. Implement StackView component
+  - [ ] 4.1 Create StackView component (src/components/StackView.tsx)
+    - Accept cells array and topIndex as props
+    - Render cells in vertical single-column grid (reversed order)
+    - Display index labels and values for each cell
+    - Apply conditional styling for filled vs empty cells
+    - _Requirements: 3.1, 1.1_
+  - [ ] 4.2 Add top pointer badge to StackView
+    - Show black badge with "top" label and ChevronUp icon
+    - Position badge on cell at topIndex when value is not null
+    - _Requirements: 3.3_
+  - [ ] 4.3 Add Framer Motion animations to StackView cells
+    - Apply initial and animate props for fade-in effect
+    - _Requirements: 3.6, 9.5_
+
+- [ ] 5. Implement QueueView component
+  - [ ] 5.1 Create QueueView component (src/components/QueueView.tsx)
+    - Accept cells, head, tail, and length as props
+    - Render cells in horizontal grid with dynamic columns
+    - Display index labels and values for each cell
+    - Apply conditional styling for filled vs empty cells
+    - Display current queue length below the grid
+    - _Requirements: 3.2, 2.1_
+  - [ ] 5.2 Add head and tail pointer badges to QueueView
+    - Show green badge with "head" label at head index
+    - Show indigo badge with "tail" label at tail index
+    - Position badges correctly on cells
+    - _Requirements: 3.4, 3.5_
+  - [ ] 5.3 Add Framer Motion animations to QueueView cells
+    - Apply initial and animate props for fade-in effect
+    - _Requirements: 3.6, 9.5_
+
+- [ ] 6. Create ComplexityCard component
+  - Create ComplexityCard component (src/components/ComplexityCard.tsx)
+  - Accept title and items array as props
+  - Render operation names with their complexity values
+  - Apply card styling with borders and shadows
+  - _Requirements: 8.1, 8.2, 8.3_
+
+- [ ] 7. Implement main App component with state management
+  - [ ] 7.1 Set up App component state (src/App.tsx)
+    - Initialize capacity state (default 8)
+    - Initialize stack state (empty array)
+    - Initialize queue state (array of nulls)
+    - Initialize head, tail, and length states (all 0)
+    - Initialize valueInput state (empty string)
+    - Initialize log state (empty array)
+    - _Requirements: 10.3, 10.4_
+  - [ ] 7.2 Implement stack operations
+    - Write `push(value?: number)` function with overflow check
+    - Write `pop()` function with underflow check
+    - Write `peek()` function with empty check
+    - Add log entries for each operation
+    - Clear valueInput after successful push
+    - _Requirements: 1.1, 1.2, 1.3, 1.4, 1.5, 5.4_
+  - [ ] 7.3 Implement queue operations
+    - Write `enqueue(value?: number)` function with overflow check and circular logic
+    - Write `dequeue()` function with underflow check and circular logic
+    - Write `front()` function with empty check
+    - Add log entries for each operation with index information
+    - Clear valueInput after successful enqueue
+    - _Requirements: 2.1, 2.2, 2.3, 2.4, 2.5, 5.4_
+  - [ ] 7.4 Implement capacity management
+    - Write `applyCapacity(nextCapRaw: string)` function with clamping
+    - Write `resetAll()` function to clear all state
+    - _Requirements: 4.1, 4.2, 4.5, 7.1, 7.2, 7.3, 7.4, 7.5_
+  - [ ] 7.5 Implement utility functions
+    - Write `randomFill()` function to populate both structures
+    - Generate cell arrays using useMemo for stack and queue
+    - _Requirements: 5.3_
+
+- [ ] 8. Build App component UI layout
+  - [ ] 8.1 Create header section
+    - Add title "Stack & Queue Simulator"
+    - Add Randomize button with Shuffle icon
+    - Add Reset button with RotateCcw icon
+    - _Requirements: 9.1, 9.3, 9.4_
+  - [ ] 8.2 Create controls section
+    - Add value input field with Rand button
+    - Add capacity input with +/- buttons and Apply & Reset button
+    - Add Quick Tips card with LIFO/FIFO information
+    - Use 3-column grid layout (responsive)
+    - _Requirements: 5.1, 5.2, 4.1, 4.3, 4.4, 9.2_
+  - [ ] 8.3 Create action bars section
+    - Add Stack card with Push, Pop, Peek buttons
+    - Add Queue card with Enqueue, Dequeue, Front buttons
+    - Integrate StackView and QueueView components
+    - Use 2-column grid layout (responsive)
+    - _Requirements: 1.1, 1.2, 1.5, 2.1, 2.2, 2.5, 9.2_
+  - [ ] 8.4 Create operation log section
+    - Display log entries in reverse chronological order
+    - Show empty state message when no operations
+    - Apply monospace font and light background to entries
+    - Add scrolling for overflow content
+    - _Requirements: 6.1, 6.2, 6.3, 6.4, 6.5_
+  - [ ] 8.5 Create complexity information section
+    - Add Stack complexity card
+    - Add Queue complexity card
+    - Add Pointers information card
+    - Use 3-column grid layout (responsive)
+    - _Requirements: 8.1, 8.2, 8.3, 8.4, 8.5_
+  - [ ] 8.6 Apply global layout styling
+    - Set up gradient background (white to gray-50)
+    - Center content with max-width 6xl
+    - Apply consistent spacing and gaps
+    - Ensure responsive design with md: breakpoints
+    - _Requirements: 9.1, 9.2, 9.4_
